@@ -1,0 +1,499 @@
+
+/* =================================
+   1. DESIGN TOKENS
+   ================================= */
+
+:root {
+    /* Colours */
+    --color-background: #F7F6F2;
+    --color-primary: #172C3A;
+    --color-secondary: #536C7B;
+    --color-border: #D7DDE0;
+    --color-white: #FFFFFF;
+
+    /* Typography */
+    --font-primary: "Inter", Arial, sans-serif;
+
+    /* Spacing */
+    --spacing-small: 1rem;
+    --spacing-medium: 2rem;
+    --spacing-large: 4rem;
+
+    /* Layout */
+    --content-width: 1100px;
+}
+
+
+/* =================================
+   2. BASIC RESET
+   ================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+
+/* =================================
+   3. GENERAL ELEMENTS
+   ================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+.hero{
+    display:flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    max-width: 900px;
+}
+
+.hero-intro {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.hero h1 {
+    margin-bottom: 1.5rem;
+}
+
+.hero-intro {
+    margin-bottom: 1rem;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+}
+
+.hero-cta {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.hero-cta:hover {
+    background-color: var(--color-secondary);
+    color:white;
+}
+
+.hero-cta-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.hero-cta:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 320px;
+    height:auto;
+    border-radius: 16px;
+}
+.site-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+/* =================================
+   4. PAGE LAYOUT
+   ================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+nav a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-secondary);
+}
+/* Navigation interaction states */
+
+nav a:hover {
+    color: var(--color-primary);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 4px;
+}
+
+header,
+main,
+footer {
+    width: min(100% - 2rem, var(--content-width));
+    margin-inline: auto;
+}
+
+section {
+    padding-bottom: var(--spacing-medium);
+}
+/* =================================
+   5. EXPERTISE SECTION
+   ================================= */
+.expertise-grid,
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-small);
+}
+.expertise-card {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: var(--spacing-small);
+    background-color: var(--color-white);
+    transition: background-color 0.25s ease,
+            border-color 0.25s ease;
+}
+.expertise-card h3 {
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.expertise-cta {
+    text-align: center;
+    margin-top: var(--spacing-medium);
+}
+.engagement-models {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-secondary);
+    margin: 0;
+}
+.expertise-cta p {
+    margin-bottom: 0.75rem;
+}
+
+.impact-card {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--spacing-small);
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+}
+.impact-card h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+}
+.impact-card p {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+}
+.expertise-card:hover {
+    background-color: #E6EBED;
+    border-color: var(--color-secondary);
+}
+.impact-card:hover {
+    background-color: var(--color-secondary);
+}
+.logo-disclaimer {
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    text-align: center;
+    margin-top: var(--spacing-medium);
+}
+
+/* 6. ORGANISATIONS SECTION */
+
+.logo-grid {
+    display: flex;
+    gap: var(--spacing-large);
+    list-style-type: none;
+    padding: 0;
+    align-items: center;
+    width: max-content;
+    animation: scroll-logos 25s linear infinite;
+    padding-right: var(--spacing-large);
+}
+.logo-grid img {
+    width: 100%;
+    max-width: : 180px;
+    height: 80px;
+    object-fit: contain;
+}
+.logo-grid li{
+    flex-shrink: 0;
+}
+.logo-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+.logo-viewport:hover .logo-grid {
+    animation-play-state: paused;
+}
+.logo-grid.is-paused {
+    animation-play-state: paused;
+}
+
+/* ========================================
+   7. RECOMMENDATIONS SECTION
+   ======================================== */
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-medium);
+}
+
+.recommendation {
+    margin: 0;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.recommendation::before {
+    content: "“";
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--color-secondary);
+}
+
+.recommendation blockquote {
+    margin: 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.recommendation blockquote p {
+    margin-top: 0;
+}
+
+.recommendation figcaption {
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.recommendation figcaption span {
+    display: block;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   8. CONTACT CTA SECTION
+   ======================================== */
+
+.contact-cta {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-medium);
+}
+
+.contact-cta h2 {
+    margin-top: 0;
+}
+
+.contact-cta p {
+    max-width: 650px;
+    margin: 0 auto 1.25rem;
+}
+
+.contact-cta-button {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+.contact-cta-button:hover {
+    background-color: #E6EBED;
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   9. RESPONSIVE DESIGN
+   ======================================== */
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: flex-start;
+    }
+
+    section {
+        padding-bottom: var(--spacing-medium);
+    }
+
+    .expertise-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .impact-grid {
+        gap: var(--spacing-small);
+    }
+
+    .impact-card {
+        padding: var(--spacing-small);
+    }
+
+    .impact-card h3 {
+        font-size: 2rem;
+        white-space: nowrap;
+    }
+}
+.recommendation {
+    margin: 0;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-medium);
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    html.js nav:not(.is-open) {
+        display: none;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        padding-block: 1rem;
+    }
+    section {
+        padding-bottom: var(--spacing-small);
+    }
+    .expertise-grid, .impact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-small);
+    }
+    .impact-card {
+    padding: var(--spacing-small);
+    }
+
+    .impact-card h3 {
+    font-size: 2rem;
+    white-space: nowrap;
+    }
+
+    .impact-card p {
+    font-size: 1rem;
+    }
+}
+
+/* ========================================
+   10. ANIMATIONS
+   ======================================== */
+
+@keyframes scroll-logos {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .logo-grid {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+        padding-right: 0;
+    }
+
+    .logo-grid li[aria-hidden="true"] {
+        display: none;
+    }
+
+    .logo-toggle {
+        display: none;
+    }
+}
+
