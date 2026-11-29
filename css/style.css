@@ -89,7 +89,7 @@ h2 {
 }
 
 .hero h1 {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-small);
 }
 
 .hero-intro {
@@ -161,6 +161,7 @@ nav a {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--color-secondary);
+    white-space: nowrap;
 }
 /* Navigation interaction states */
 
@@ -190,6 +191,81 @@ footer {
 
 section {
     padding-bottom: var(--spacing-medium);
+}
+
+
+/* ========================================
+   4. CAPABILITY DIAGRAM
+   ======================================== */
+
+.capability-diagram {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.capability-circle {
+    fill-opacity: 0.22;
+    stroke-width: 1.2;
+}
+
+.leadership {
+    fill: #7795AA;
+    stroke: #7795AA;
+}
+
+.innovation {
+    fill: #8E96B3;
+    stroke: #8E96B3;
+}
+
+.delivery {
+    fill: #789D99;
+    stroke: #789D99;
+}
+
+.transformation {
+    fill: #A5B3BA;
+    stroke: #A5B3BA;
+}
+
+.commercial {
+    fill: #BAA17C;
+    stroke: #BAA17C;
+}
+
+.capability-label {
+    fill: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.proposition-circle {
+    fill: var(--color-primary);
+}
+
+.proposition-label {
+    fill: var(--color-white);
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.capability-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-large);
+}
+
+.capability-intro h3 {
+    line-height: 1.5;
+}
+
+.expertise > h2 {
+    margin-bottom: 0;
 }
 /* =================================
    5. EXPERTISE SECTION
@@ -373,6 +449,10 @@ section {
     color: var(--color-primary);
 }
 
+.contact-cta .engagement-models {
+    color: var(--color-white);
+}
+
 
 /* ========================================
    9. RESPONSIVE DESIGN
@@ -382,7 +462,7 @@ section {
     display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .hero {
         flex-direction: column;
         gap: 2rem;
@@ -420,7 +500,7 @@ section {
 }
 .recommendations-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-medium);
 }
 
