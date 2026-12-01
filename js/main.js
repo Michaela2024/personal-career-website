@@ -22,4 +22,18 @@ if (logoToggle && logoGrid) {
             ? "Resume animation"
             : "Pause animation";
     });
-}
+}// Capability card interaction
+
+const capabilityCards = document.querySelectorAll(".capability-card");
+
+capabilityCards.forEach((card) => {
+    const flipButton = card.querySelector(".card-flip");
+    const returnButton = card.querySelector(".card-return");
+
+    flipButton.addEventListener("click", () => {
+        card.classList.add("is-flipped");
+    });
+    returnButton.addEventListener("click", () => {
+        card.classList.remove("is-flipped")
+});
+});
