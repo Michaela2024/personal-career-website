@@ -1,0 +1,14 @@
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Testing artefacts
+.pytest_cache/
+screenshots/
+
+# Environment variables and credentials
+.env
+.env.local

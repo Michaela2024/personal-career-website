@@ -7,6 +7,7 @@
     --color-background: #F7F6F2;
     --color-primary: #172C3A;
     --color-secondary: #536C7B;
+    --color-accent: #BC694B;
     --color-border: #D7DDE0;
     --color-white: #FFFFFF;
     /* Typography */
@@ -169,7 +170,7 @@ nav a:focus-visible {
 nav a[aria-current="page"] {
     color: var(--color-primary);
     font-weight: 600;
-    border-bottom: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-accent);
     padding-bottom: 4px;
 }
 
@@ -395,6 +396,14 @@ section {
     margin: 0;
 }
 
+.engagement-section .engagement-models {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.8;
+    margin-block: var(--spacing-medium);
+}
+
 .expertise-cta p {
     margin-bottom: 0.75rem;
 }
@@ -405,6 +414,7 @@ section {
     padding: var(--spacing-small);
     border-radius: 8px;
     transition: background-color 0.25s ease;
+    border-top: 3px solid var(--color-accent);
 }
 
 .impact-card h3 {
@@ -1108,7 +1118,7 @@ section {
     width: 2rem;
     height: 2rem;
     fill: none;
-    stroke: var(--color-secondary);
+    stroke: var(--color-accent);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -1209,7 +1219,7 @@ section {
     display: block;
     width: 2rem;
     height: 2rem;
-    color: var(--color-secondary);
+    color: var(--color-accent);
     margin-bottom: 0.75rem;
 }
 
@@ -1416,10 +1426,9 @@ section {
     display: block;
     width: 24px;
     height: 24px;
-    color: var(--color-secondary);
+    color: var(--color-accent);
     margin-bottom: 0.75rem;
 }
-
 
 /* Newsletter editions */
 
