@@ -1,12 +1,12 @@
 # Personal career website | Design system
 
-Version 1.0 · 1 December 2026
+Version 1.1 · 4 December 2026
 
 Status: working reference. Based on the supplied stylesheet and agreed page patterns. Implemented CSS is not equivalent to tested accessibility or responsive compliance.
 
 ## 1. Principles
 
-- Professional simplicity: ivory, navy, slate, restrained decoration and generous whitespace.
+- Professional simplicity: ivory, navy, slate, restrained terracotta accents, and generous whitespace.
 - Evidence-led storytelling: pair claims with contextualised, verified outcomes.
 - Consistency: reuse tokens and components before introducing variants.
 - Accessibility by design: semantic HTML, keyboard operation, readable contrast and reduced motion.
@@ -20,6 +20,7 @@ Status: working reference. Based on the supplied stylesheet and agreed page patt
 | `--color-background` | `#F7F6F2` | Ivory page background |
 | `--color-primary` | `#172C3A` | Navy text and strong surfaces |
 | `--color-secondary` | `#536C7B` | Supporting text and interaction states |
+| `--color-accent` | `#BC694B` | Terracotta for restrained visual emphasis |
 | `--color-border` | `#D7DDE0` | Subtle dividers and borders |
 | `--color-white` | `#FFFFFF` | Cards and reversed text |
 | `--font-primary` | `"Inter", Arial, sans-serif` | Font stack |
@@ -32,9 +33,24 @@ At the default 16px root size, spacing tokens correspond to 16, 32 and 64px. Pre
 
 Existing non-token values: hover surface `#E6EBED`; 4px button/image corners, 8px card corners, 16px portrait corners. These may become tokens later, not a requirement to refactor now.
 
+### Accent colour usage
+
+Terracotta provides restrained visual emphasis and establishes visual continuity with The Messy Middle newsletter. Navy remains the dominant colour.
+
+Approved uses:
+
+- Active navigation underlines.
+- Capability card, About page, and Writing topic icons.
+- Homepage impact card and engagement section top borders.
+- The Messy Middle wordmark, subscription button border, and hover background.
+
+Use `var(--color-accent)` rather than hard-coded hex values. For SVG icons, use the appropriate `stroke` or `color` property according to the existing component. Retain navy headings and primary actions, and the established body text colours. Avoid large accent backgrounds outside established components. Never rely on colour alone to communicate meaning. Validate contrast for functional elements. Do not introduce additional accent colours without reviewing the design system.
+
 ### Diagram-specific colours
 
 Leadership `#7795AA`; innovation `#8E96B3`; delivery `#789D99`; transformation `#A5B3BA`; commercial `#BAA17C`. Circle fill opacity 0.22, stroke width 1.2. These are diagram accents, not a general colour-coding scheme for capability cards.
+
+The diagram palette remains independent of the general accent token. Do not recolour diagrams solely to match the terracotta accent.
 
 ## 3. Typography
 
@@ -150,6 +166,10 @@ Before publication:
 
 ## 10. Maintenance backlog
 
+The implementation observations below and in earlier sections include findings from v1.0. Reconcile them against the latest HTML, CSS, and JavaScript during testing and refactoring; do not assume all listed issues remain open.
+
+- Replace remaining hard-coded terracotta values in newsletter styles with the shared accent token, where applicable. Verify accent contrast and consistency.
+
 - Correct `.logo-grid img` invalid `max-width: : 180px;` declaration; verify intended logo sizing after correction.
 - Consolidate duplicate `.recommendation`, `.recommendations-grid`, `.hero h1` and `.hero-intro` rules; preserve intended cascade.
 - Repair responsive recommendations, story and diagram grids; review navigation breakpoint and scope.
@@ -159,3 +179,9 @@ Before publication:
 - Add chart styles when first chart is implemented; maintain a pre-launch test checklist.
 
 No stylesheet changes are made by this document. Update the version when standards change.
+
+## Version history
+
+- v1.0 · 1 December 2026: Initial design system and implementation audit.
+- v1.1 · 4 December 2026: Added the shared terracotta accent token and usage guidelines, retained the diagram-specific palette, and documented the need to reconcile earlier implementation observations during refactoring.
+
