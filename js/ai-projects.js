@@ -32,7 +32,7 @@ const projects = [
         "desc": "Generates French reading-comprehension questions and checks that answers can be grounded in the source passage.",
         "decision": "Investigated cross-lingual retrieval failures and added a groundedness check rather than relying on prompt instructions alone.",
         "learning": "Fluent answers are not necessarily grounded answers. Retrieval and evaluation need to be assessed separately.",
-        "url": "https://github.com/Michaela2024/monte_cristo_quiz",
+        "url": "https://github.com/Michaela2024/french-reading-comprehension",
         "visual": "Reading passage and comprehension workflow",
         "poster": "monte-cristo.jpg",
         "video": "monte-cristo.mp4"

@@ -866,7 +866,25 @@ section {
         grid-template-columns: 1fr;
     }
 }
+/* Responsive success story layout */
 
+@media (max-width: 768px) {
+    .success-story,
+    .success-story:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .success-story:nth-child(even) .story-evidence,
+    .success-story:nth-child(even) .story-narrative {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .story-evidence,
+    .story-narrative {
+        min-width: 0;
+    }
+}
 /* ========================================
    12. RESPONSIVE DESIGN
    ======================================== */
