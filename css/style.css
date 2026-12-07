@@ -74,6 +74,16 @@ h2 {
     gap: 4rem;
 }
 
+/* Homepage professional descriptor */
+.hero-content .hero-descriptor {
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.75rem;
+}
+
 .hero h1 {
     font-size: clamp(2rem, 3.5vw, 3rem);
     line-height: 1.15;
@@ -125,7 +135,6 @@ h2 {
     height: auto;
     border-radius: 16px;
 }
-
 
 /* ========================================
    4. PAGE LAYOUT
@@ -288,23 +297,28 @@ section {
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
 
 .card-front {
     background: var(--color-white);
     color: var(--color-primary);
+    transform: rotateY(0deg);
+    pointer-events: auto;
 }
 
 .card-back {
     background: var(--color-primary);
     color: var(--color-white);
     transform: rotateY(180deg);
+    pointer-events: none;
 }
 
 .card-inner {
     display: grid;
     height: 100%;
+    -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
     transition: transform 0.65s ease;
 }
@@ -315,9 +329,25 @@ section {
 
 .capability-card {
     perspective: 1200px;
-    transform-style: preserve-3d;
 }
 
+.card-front {
+    visibility: visible;
+}
+
+.card-back {
+    visibility: hidden;
+}
+
+.capability-card.is-flipped .card-front {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.capability-card.is-flipped .card-back {
+    visibility: visible;
+    pointer-events: auto;
+}
 
 /* Success story links on capability cards */
 
@@ -401,7 +431,7 @@ section {
     font-weight: 600;
     color: var(--color-primary);
     line-height: 1.8;
-    margin-block: var(--spacing-medium);
+    margin-block: 1rem;
 }
 
 .expertise-cta p {
@@ -539,7 +569,7 @@ section {
    10. CONTACT CTA
    ======================================== */
 
-.contact-cta {
+section.contact-cta {
     background-color: var(--color-primary);
     color: var(--color-white);
     text-align: center;
@@ -1304,7 +1334,6 @@ section {
     }
 }
 
-
 /* ========================================
    ABOUT PAGE - RECOMMENDATIONS
    ======================================== */
@@ -1563,4 +1592,8 @@ section {
         gap: var(--spacing-small);
     }
 }
-
+@media (prefers-reduced-motion: reduce) {
+    .card-inner {
+        transition: none;
+    }
+}

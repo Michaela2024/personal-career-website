@@ -1,0 +1,27 @@
+{
+  "name": "personal-career-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michaela2024/personal-career-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/michaela2024/personal-career-website/issues"
+  },
+  "homepage": "https://github.com/michaela2024/personal-career-website#readme",
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

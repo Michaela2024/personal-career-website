@@ -12,3 +12,5 @@ screenshots/
 # Environment variables and credentials
 .env
 .env.local
+
+node_modules/
