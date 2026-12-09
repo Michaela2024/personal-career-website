@@ -11,6 +11,58 @@ menuToggle.addEventListener("click", () => {
     menuToggle.setAttribute("aria-expanded", !isExpanded);
     navigation.classList.toggle("is-open");
 });
+
+
+// Share current page
+
+const shareButton = document.querySelector("#share-button");
+
+if (shareButton) {
+    const canonicalLink = document.querySelector(
+        'link[rel="canonical"]'
+    );
+
+    const shareUrl = canonicalLink
+        ? canonicalLink.href
+        : window.location.href;
+
+    const shareData = {
+        title: document.title,
+        text: document.querySelector('meta[name="description"]')?.content
+            || document.title,
+        url: shareUrl
+    };
+
+    // Accessible feedback for visitors
+    const shareStatus = document.createElement("span");
+    shareStatus.className = "visually-hidden";
+    shareStatus.setAttribute("role", "status");
+    shareStatus.setAttribute("aria-live", "polite");
+    document.querySelector("header").appendChild(shareStatus);
+
+    shareButton.addEventListener("click", async () => {
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    return;
+                }
+            }
+        }
+
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            shareStatus.textContent = "Page link copied to clipboard.";
+        } catch (error) {
+            window.prompt("Copy this link to share:", shareUrl);
+        }
+    });
+}
+
+
+
 const logoToggle = document.querySelector(".logo-toggle");
 const logoGrid = document.querySelector(".logo-grid");
 
@@ -22,7 +74,9 @@ if (logoToggle && logoGrid) {
             ? "Resume animation"
             : "Pause animation";
     });
-}// Capability card interaction
+}
+
+// Capability card interaction
 
 const capabilityCards = document.querySelectorAll(".capability-card");
 
@@ -39,6 +93,16 @@ capabilityCards.forEach((card) => {
 });
 
 const projects = [
+    {
+        "name": "Personal Career Website",
+        "question": "How can a product leader use AI-assisted development to build and maintain a digital product while developing independent engineering capabilities?",
+        "cat": "Web development · Product engineering · AI-assisted development",
+        "tech": "HTML · CSS · JavaScript · Python · pytest · Selenium · Git · GitHub Pages",
+        "desc": "Designed, developed and deployed a responsive professional portfolio from scratch, taking ownership of the entire product development lifecycle, from audience research and requirements through to implementation, testing and deployment.",
+        "decision": "Chose a lightweight static architecture, a reusable design system and a risk-based approach to automated testing. Prioritised accessibility, maintainability, performance and discoverability without introducing unnecessary technical complexity.",
+        "learning": "AI accelerates implementation, but understanding the underlying technology remains essential for making sound architectural decisions, diagnosing defects, managing technical debt and determining where automation genuinely adds value.",
+        "url": "https://github.com/Michaela2024/personal-career-website"
+    },
     {
         "name": "Competitor Watch",
         "question": "Can an AI agent distinguish meaningful competitor developments from marketing claims?",

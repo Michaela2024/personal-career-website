@@ -105,7 +105,7 @@ def test_mobile_navigation_visibility(driver):
     ("About", "about.html"),
     ("Capabilities", "capabilities.html"),
     ("Selected Work", "work.html"),
-    ("AI Portfolio", "ai-projects.html"),
+    ("Technical & AI Portfolio", "ai-projects.html"),
     ("Writing", "writing.html")
 ])
 def test_mobile_navigation_links(driver, link_text, expected_page):
@@ -132,3 +132,58 @@ def test_mobile_navigation_links(driver, link_text, expected_page):
     link.click()
 
     assert driver.current_url.endswith(expected_page)
+
+
+@pytest.mark.parametrize("width, height", [
+    (1200, 800),
+    (900, 800),
+    (599, 844),
+    (390, 844)
+])
+def test_share_button_header_layout(driver, width, height):
+    driver.execute_cdp_cmd(
+        "Emulation.setDeviceMetricsOverride",
+        {
+            "width": width,
+            "height": height,
+            "deviceScaleFactor": 1,
+            "mobile": False
+        }
+    )
+
+    driver.get("http://localhost:8000/index.html")
+
+    share_button = driver.find_element(By.ID, "share-button")
+    menu_toggle = driver.find_element(By.CSS_SELECTOR, ".menu-toggle")
+    navigation = driver.find_element(By.ID, "main-navigation")
+
+    assert share_button.is_displayed()
+
+    share_position = driver.execute_script(
+        "return arguments[0].getBoundingClientRect()",
+        share_button
+    )
+
+    if width <= 900:
+        menu_position = driver.execute_script(
+            "return arguments[0].getBoundingClientRect()",
+            menu_toggle
+        )
+
+        assert menu_toggle.is_displayed()
+        assert not navigation.is_displayed()
+
+        share_center = share_position["top"] + share_position["height"] / 2
+        menu_center = menu_position["top"] + menu_position["height"] / 2
+
+        assert abs(share_center - menu_center) < 2, (
+            f"Share and Menu are not vertically aligned at {width}px. "
+            f"Share centre: {share_center}, Menu centre: {menu_center}"
+        )
+
+    else:
+        assert navigation.is_displayed()
+        assert share_position["left"] >= driver.execute_script(
+            "return arguments[0].getBoundingClientRect().right",
+         navigation
+        )

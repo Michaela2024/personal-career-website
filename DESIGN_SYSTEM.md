@@ -153,6 +153,7 @@ Before publication:
 - Test contrast on all surfaces, including links and focus indicators; target WCAG 2.2 AA (not a compliance claim).
 - Test responsive layout, 200% zoom and narrow viewport reflow; check story reading order and chart labels.
 - Verify metrics, image rights, testimonials and logo permissions before public deployment.
+- Mobile navigation links must provide a minimum clickable height of 44px, without requiring an increase in text size.
 
 ## 9. AI-assisted development contract
 
