@@ -171,3 +171,91 @@ def test_logo_animation_controls(driver):
 
     # Assert that the button text is "Pause animation"
     assert logo_toggle.text == "Pause animation"
+
+
+def test_featured_stories_visible(driver):
+    driver.get("http://localhost:8000/work.html")
+
+    stories = driver.find_elements(
+        By.CSS_SELECTOR, ".success-story"
+    )
+
+    assert len(stories) == 3
+
+    for story in stories:
+        narrative = story.find_element(
+            By.CSS_SELECTOR, ".story-narrative"
+        )
+
+        assert narrative.is_displayed()
+        assert not narrative.find_elements(
+            By.TAG_NAME, "details"
+        )
+
+
+def test_career_highlights_initial_state(driver):
+    driver.get("http://localhost:8000/work.html")
+
+    narratives = driver.find_elements(
+        By.CSS_SELECTOR, ".career-highlight .story-details"
+    )
+
+    assert len(narratives) == 4
+
+    for narrative in narratives:
+        assert narrative.get_property("open") is False
+
+
+@pytest.mark.parametrize("story_id", [
+    "pebblepad-team",
+    "nice-transformation",
+    "taylor-francis-portfolio",
+    "mindtools-subscription-growth"
+])
+def test_career_highlight_expand(driver, story_id):
+    driver.get("http://localhost:8000/work.html")
+
+    story = driver.find_element(By.ID, story_id)
+    details = story.find_element(
+        By.CSS_SELECTOR, ".story-details"
+    )
+    summary = details.find_element(By.TAG_NAME, "summary")
+
+    # Initial collapsed state
+    assert details.get_property("open") is False
+
+    # Expand narrative
+    summary.click()
+    assert details.get_property("open") is True
+
+    # Collapse narrative
+    summary.click()
+    assert details.get_property("open") is False
+
+
+def test_career_highlights_independent_expansion(driver):
+    driver.get("http://localhost:8000/work.html")
+
+    narratives = driver.find_elements(
+        By.CSS_SELECTOR, ".career-highlight .story-details"
+    )
+
+    assert len(narratives) == 4
+
+    # Expand all four narratives
+    for narrative in narratives:
+        summary = narrative.find_element(By.TAG_NAME, "summary")
+        summary.click()
+
+    # Verify that all four remain open
+    for narrative in narratives:
+        assert narrative.get_property("open") is True
+
+    # Collapse the first narrative
+    narratives[0].find_element(By.TAG_NAME, "summary").click()
+
+    assert narratives[0].get_property("open") is False
+
+    # Verify that the other narratives remain open
+    for narrative in narratives[1:]:
+        assert narrative.get_property("open") is True
