@@ -187,3 +187,57 @@ def test_share_button_header_layout(driver, width, height):
             "return arguments[0].getBoundingClientRect().right",
          navigation
         )
+
+
+@pytest.mark.parametrize("width, height", [
+    (320, 568),
+    (390, 844),
+    (430, 932),
+    (768, 1024),
+    (1024, 768),
+    (1366, 768),
+    (1920, 1080)
+])
+def test_selected_work_expanded_layout(driver, width, height):
+    driver.execute_cdp_cmd(
+        "Emulation.setDeviceMetricsOverride",
+        {
+            "width": width,
+            "height": height,
+            "deviceScaleFactor": 1,
+            "mobile": False
+        }
+    )
+
+    driver.get("http://localhost:8000/work.html")
+
+    # Locate all expandable sections
+    sections = driver.find_elements(
+        By.CSS_SELECTOR, "details"
+    )
+
+    # Four career narratives and one screenshot gallery
+    assert len(sections) == 5
+
+    # Expand all sections
+    for section in sections:
+        if not section.get_property("open"):
+            section.find_element(By.TAG_NAME, "summary").click()
+
+    # Verify all sections are open
+    for section in sections:
+        assert section.get_property("open") is True
+
+    # Check for horizontal overflow
+    document_width = driver.execute_script(
+        "return document.documentElement.scrollWidth"
+    )
+    available_width = driver.execute_script(
+        "return document.documentElement.clientWidth"
+    )
+
+    assert document_width <= available_width, (
+        f"Horizontal overflow on expanded Selected Work "
+        f"at {width}px. Document width: {document_width}px. "
+        f"Available width: {available_width}px."
+    )

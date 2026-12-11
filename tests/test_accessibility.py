@@ -194,3 +194,80 @@ def test_newsletter_accessibility(accessibility_page):
         load_more.click()
 
     audit_accessibility(accessibility_page)
+
+
+@pytest.mark.parametrize("width, height", [
+    (1280, 720),
+    (390, 844)
+])
+def test_selected_work_expanded_accessibility(
+    accessibility_page, width, height
+):
+    accessibility_page.set_viewport_size({
+        "width": width,
+        "height": height
+    })
+
+    response = accessibility_page.goto(
+        "http://localhost:8000/work.html"
+    )
+
+    assert response.status == 200
+
+    sections = accessibility_page.locator("details")
+
+    assert sections.count() == 5
+
+    # Expand all narratives and the screenshot gallery
+    for section in sections.all():
+        if not section.evaluate("element => element.open"):
+            section.locator("summary").click()
+
+    # Verify all sections are expanded
+    for section in sections.all():
+        assert section.evaluate("element => element.open")
+
+    audit_accessibility(accessibility_page)
+
+
+@pytest.mark.parametrize("key", ["Enter", "Space"])
+def test_career_highlights_keyboard_accessibility(
+    accessibility_page, key
+):
+    accessibility_page.goto(
+        "http://localhost:8000/work.html"
+    )
+
+    narratives = accessibility_page.locator(
+        ".career-highlight .story-details"
+    )
+
+    assert narratives.count() == 4
+
+    for narrative in narratives.all():
+        summary = narrative.locator("summary")
+
+        # Verify initial collapsed state
+        assert not narrative.evaluate("element => element.open")
+
+        # Move keyboard focus to the summary
+        summary.focus()
+
+        assert summary.evaluate(
+            "element => document.activeElement === element"
+        )
+
+        # Expand using the keyboard
+        summary.press(key)
+
+        assert narrative.evaluate("element => element.open")
+
+        # Verify focus is retained
+        assert summary.evaluate(
+            "element => document.activeElement === element"
+        )
+
+        # Collapse using the keyboard
+        summary.press(key)
+
+        assert not narrative.evaluate("element => element.open")
