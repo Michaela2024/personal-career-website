@@ -132,7 +132,230 @@
                 will be added as they are ready.
             </p>
 
-            <div class="ai-project-grid" id="ai-project-cards"></div>
+            <div class="ai-project-grid" id="ai-project-cards">
+                 <!-- PROJECTS:START -->
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Web development · Product engineering · AI-assisted development</p>
+            <h3>Personal Career Website</h3>
+            <p>Designed, developed and deployed a responsive professional portfolio from scratch, taking ownership of the entire product development lifecycle, from audience research and requirements through to implementation, testing and deployment.</p>
+            <p><strong>Product decision:</strong> Chose a lightweight static architecture and reusable design system, with a data-driven approach to content management. Replaced JavaScript-rendered project cards with Python-based HTML generation from structured JSON, making project information available directly in the page source. Applied risk-based automated testing to protect accessibility, maintainability and quality.</p>
+            <p class="ai-tech"><strong>Built with:</strong> HTML · CSS · JavaScript · Python · JSON · pytest · Selenium · Playwright · Git · GitHub Pages</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">How can a product leader use AI-assisted development to build and maintain a digital product while developing independent engineering capabilities?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>AI accelerates implementation, but understanding the underlying technology remains essential for making sound architectural decisions, diagnosing defects and managing technical debt. Improving a digital product requires testing assumptions, understanding how different systems consume its content and choosing solutions that work for both people and automated systems.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://github.com/Michaela2024/personal-career-website" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Agentic AI · MCP · Competitive intelligence</p>
+            <h3>Competitor Watch</h3>
+            <p>Tracks competitor announcements, highlights changes since the last review and supports evidence-led investigation of important developments.</p>
+            <p><strong>Product decision:</strong> Kept filtering and review snapshots deterministic in SQLite; used constrained MCP database tools for on-demand Claude investigations. Reused saved reports to control API costs.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Python · Claude Agent SDK · MCP · SQLite · Streamlit</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can an AI agent distinguish meaningful competitor developments from marketing claims?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>The value of agentic AI is not another summary: it is the ability to examine historical evidence, separate claims from interpretation and expose uncertainty.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/competitor-watch.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/competitor-watch" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Evaluation · Multi-agent</p>
+            <h3>SalesCoach</h3>
+            <p>Simulates challenging customer conversations, scores responses against an observable-behaviour rubric and offers targeted coaching.</p>
+            <p><strong>Product decision:</strong> Separated scenario generation from judging; consolidated coaching into the judge to reduce latency. Calibrated scoring before implementation.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Django · Gemini · Web Speech API</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can AI deliver useful, consistent coaching?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Generating feedback is relatively straightforward; making assessments consistent requires explicit behavioural criteria and calibration.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/salescoach.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/salescoach" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Grounding · Retrieval</p>
+            <h3>Le Comte de Monte-Cristo</h3>
+            <p>Generates French reading-comprehension questions and checks that answers can be grounded in the source passage.</p>
+            <p><strong>Product decision:</strong> Investigated cross-lingual retrieval failures and added a groundedness check rather than relying on prompt instructions alone.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Python · Streamlit · FAISS · Gemini</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can AI generate trustworthy learning activities from source material?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Fluent answers are not necessarily grounded answers. Retrieval and evaluation need to be assessed separately.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/monte-cristo.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/french-reading-comprehension" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">RAG · Faithfulness</p>
+            <h3>HubSpot Customer Assistant</h3>
+            <p>Answers customer enquiries using publicly available HubSpot documentation, with escalation when answers cannot be verified.</p>
+            <p><strong>Product decision:</strong> Used deterministic intent routing and a second model call for claim-level faithfulness; measured routing, retrieval and response quality separately.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Streamlit · LangChain · FAISS · Gemini</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">When should an AI assistant answer, and when should it escalate?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Answer quality isn’t enough: the system needs to establish whether its claims are supported by available evidence.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://github.com/Michaela2024/hubspot-customer-assistant" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Agentic AI · MCP</p>
+            <h3>Product Analytics Agent</h3>
+            <p>Answers natural-language product analytics questions by choosing tools, analysing synthetic metrics and returning charts.</p>
+            <p><strong>Product decision:</strong> Used constrained, auditable tools instead of allowing arbitrary model-generated SQL. Exposed tool calls for transparency.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Claude Haiku · FastMCP · SQLite · Streamlit</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can product managers interrogate data through natural language without losing control?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Constrained tools and visible execution make agentic analytics more inspectable than unrestricted query generation.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/product-analytics.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/product-analytics-agent" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">RAG · Conversational UX</p>
+            <h3>Literary Chat</h3>
+            <p>Lets readers converse with literary characters. Relevant passages from classic novels inform original, imaginative responses generated in character.</p>
+            <p><strong>Product decision:</strong> Combined semantic retrieval with creative generation, exploring the balance between character authenticity and fidelity to the source. Added speech input and audio playback.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Django · LangChain · FAISS · Google TTS</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can AI create engaging fictional conversations while remaining faithful to the source?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Creative freedom and source fidelity are competing design objectives that require deliberate product choices.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/literary-chat.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/literary_chat" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Scaffolded learning · Generative AI</p>
+            <h3>SpanishChat</h3>
+            <p>Guides beginners from listening to Spanish vocabulary, through constructing and hearing simple phrases, to practising in a realistic AI conversation with contextual feedback.</p>
+            <p><strong>Product decision:</strong> Kept early practice structured and predictable, introducing generative AI where flexible dialogue adds educational value. Feedback quality and learning outcomes remain areas for evaluation.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Django · Google Gemini · Audio playback</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">When should language learning be structured, and when should it become conversational?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Structured practice provides scaffolding; generative conversation becomes valuable when learners are ready for more flexibility.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/spanishchat.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/Spanish-conversation" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">AI-assisted product discovery · Specification</p>
+            <h3>Three Amigos</h3>
+            <p>A spec-writing workflow that generates a feature specification, supports structured review and creates product-management artefacts.</p>
+            <p><strong>Product decision:</strong> Separates initial specification generation from review and assumption/risk analysis, making open questions visible before development.</p>
+            <p class="ai-tech"><strong>Built with:</strong> AI agents · Product specification · Review</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Can AI improve specifications, not just produce them faster?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>The value lies in exposing assumptions, ambiguities and risks for review, rather than simply generating polished documents.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/three-amigos.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024" target="_blank" rel="noopener">GitHub profile (new tab)</a>
+        </div>
+    </article>
+    
+
+    <article class="ai-project">
+        <div class="ai-project-content">
+            <p class="ai-eyebrow">Recommendation systems · Explainable AI</p>
+            <h3>European City Trip Planner</h3>
+            <p>Recommends three European city breaks from 24 curated destinations using structured traveller preferences, then generates a personalised explanation for the leading recommendation.</p>
+            <p><strong>Product decision:</strong> Kept ranking deterministic and inspectable, with weighted criteria for budget, interests, language, season, transport and UNESCO heritage. Used Gemini for the top recommendation’s explanation rather than allowing the model to determine the rankings.</p>
+            <p class="ai-tech"><strong>Built with:</strong> Django · Python · SQLite · Google Gemini</p>
+        </div>
+
+        <div class="ai-project-insight">
+            <p class="ai-eyebrow">Product question</p>
+            <p class="ai-question">Where does generative AI add value in a personalised recommendation product?</p>
+            <p class="ai-eyebrow">Key learning</p>
+            <p>Transparent scoring makes trade-offs visible and allows travellers to explore different priorities. Explanation quality was evaluated separately from recommendation relevance; transport estimates remain heuristic.</p>
+        </div>
+
+        <div class="ai-project-links">
+            <a href="https://michaela2024.github.io/ai-product-portfolio/european-city-trip-planner.mp4" target="_blank" rel="noopener">Watch recorded demo (new tab)</a><a href="https://github.com/Michaela2024/Travel-planner" target="_blank" rel="noopener">View GitHub project (new tab)</a>
+        </div>
+    </article>
+    
+<!-- PROJECTS:END -->
+            </div>
 
             <noscript>
                 <p>
