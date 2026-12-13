@@ -1,15 +1,15 @@
-const projects = [
-
-        {
-        "name": "Personal Career Website",
-        "question": "How can a product leader use AI-assisted development to build and maintain a digital product while developing independent engineering capabilities?",
-        "cat": "Web development · Product engineering · AI-assisted development",
-        "tech": "HTML · CSS · JavaScript · Python · pytest · Selenium · Git · GitHub Pages",
-        "desc": "Designed, developed and deployed a responsive professional portfolio from scratch, taking ownership of the entire product development lifecycle, from audience research and requirements through to implementation, testing and deployment.",
-        "decision": "Chose a lightweight static architecture, a reusable design system and a risk-based approach to automated testing. Prioritised accessibility, maintainability, performance and discoverability without introducing unnecessary technical complexity.",
-        "learning": "AI accelerates implementation, but understanding the underlying technology remains essential for making sound architectural decisions, diagnosing defects, managing technical debt and determining where automation genuinely adds value.",
-        "url": "https://github.com/Michaela2024/personal-career-website"
+[  
+    {
+    "name": "Personal Career Website",
+    "question": "How can a product leader use AI-assisted development to build and maintain a digital product while developing independent engineering capabilities?",
+    "cat": "Web development · Product engineering · AI-assisted development",
+    "tech": "HTML · CSS · JavaScript · Python · JSON · pytest · Selenium · Playwright · Git · GitHub Pages",
+    "desc": "Designed, developed and deployed a responsive professional portfolio from scratch, taking ownership of the entire product development lifecycle, from audience research and requirements through to implementation, testing and deployment.",
+    "decision": "Chose a lightweight static architecture and reusable design system, with a data-driven approach to content management. Replaced JavaScript-rendered project cards with Python-based HTML generation from structured JSON, making project information available directly in the page source. Applied risk-based automated testing to protect accessibility, maintainability and quality.",
+    "learning": "AI accelerates implementation, but understanding the underlying technology remains essential for making sound architectural decisions, diagnosing defects and managing technical debt. Improving a digital product requires testing assumptions, understanding how different systems consume its content and choosing solutions that work for both people and automated systems.",
+    "url": "https://github.com/Michaela2024/personal-career-website"
     },
+
     {
         "name": "Competitor Watch",
         "question": "Can an AI agent distinguish meaningful competitor developments from marketing claims?",
@@ -124,40 +124,4 @@ const projects = [
         "visual": "City recommendations and preference-based ranking",
         "video": "european-city-trip-planner.mp4"
     }
-];
-
-const projectGrid = document.querySelector("#ai-project-cards");
-const demoBase = "https://michaela2024.github.io/ai-product-portfolio/";
-
-// Escape text before inserting it into HTML.
-const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-}[character]));
-
-if (projectGrid) {
-    projectGrid.innerHTML = projects.map((project) => `
-        <article class="ai-project">
-            <div class="ai-project-content">
-                <p class="ai-eyebrow">${escapeHTML(project.cat)}</p>
-                <h3>${escapeHTML(project.name)}</h3>
-                <p>${escapeHTML(project.desc)}</p>
-                <p><strong>Product decision:</strong> ${escapeHTML(project.decision)}</p>
-                <p class="ai-tech"><strong>Built with:</strong> ${escapeHTML(project.tech)}</p>
-            </div>
-            <div class="ai-project-insight">
-                <p class="ai-eyebrow">Product question</p>
-                <p class="ai-question">${escapeHTML(project.question)}</p>
-                <p class="ai-eyebrow">Key learning</p>
-                <p>${escapeHTML(project.learning)}</p>
-            </div>
-            <div class="ai-project-links">
-                ${project.video ? `<a href="${demoBase}${encodeURIComponent(project.video)}" target="_blank" rel="noopener">Watch recorded demo (new tab)</a>` : ""}
-                <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener">${project.name === "Three Amigos" ? "GitHub profile" : "View GitHub project"} (new tab)</a>
-            </div>
-        </article>
-    `).join("");
-}
+]
