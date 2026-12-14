@@ -1,7 +1,7 @@
 # SEO and AI Discoverability Strategy
 
-Version: 0.1
-Last updated: 8 December 2026
+Version: 0.2
+Last updated: 13 December 2026
 Status: In development
 
 ## Website Purpose and Strategic Objectives
@@ -303,7 +303,6 @@ Technology and innovation:
 - AI product development
 - Technology leadership
 - SaaS product innovation
-- AI product development
 - AI application development
 - LLM evaluation
 - Agentic AI workflows
@@ -326,15 +325,16 @@ unique title and relevant meta description.
 
 | Page | Primary focus | Status |
 |---|---|---|
-| Home | Senior SaaS product leadership | Defined |
-| About | To be defined | Pending |
-| Capabilities | To be defined | Pending |
-|| Work | B2B and B2C product leadership, PLG and commercial outcomes | Implemented locally |
-| Writing | To be defined | Pending |
-| Contact | To be defined | Pending |
-| Success stories | To be defined | Pending |
+| Home | Senior SaaS product leadership | Initially deployed |
+| About | Product leadership philosophy | Initially deployed |
 | Capabilities | Product and technology leadership | Implemented locally |
+| Work | B2B and B2C product leadership, PLG and commercial outcomes | Implemented locally |
+| Writing | Product leadership, strategy and AI perspectives | Implemented locally |
 | AI Portfolio | AI product development and hands-on experimentation | Implemented locally |
+| Contact | Professional enquiries | Scope and metadata to verify |
+| Success stories | Evidence of outcomes and product judgement | Standalone URL scope to verify |
+
+Statuses reflect the audit history; post-merge production verification remains pending.
 
 ### Homepage metadata
 
@@ -363,6 +363,12 @@ Status: Implemented and verified locally.
 - Monitor and improve page performance.
 - Implement Open Graph metadata for social sharing.
 
+### Static-rendering architecture
+
+Maintain JSON-driven content generation into static HTML. Core professional content should be available in the initial HTML response without requiring client-side JavaScript. JavaScript may enhance interaction but should not be a prerequisite for accessing essential content.
+
+The refactor was merged into main on 13 December 2026. Production verification remains pending. Maintain generator tests and regression coverage; verify generated output, links and metadata after content changes. Static rendering improves the conditions for crawler access but does not guarantee indexing, ranking or AI citations.
+
 ## 9. AI Discoverability Strategy
 
 Explore Answer Engine Optimisation (AEO) and
@@ -383,6 +389,10 @@ AI discoverability techniques.
 
 Do not assume that technical optimisation guarantees
 inclusion or citation in AI-generated answers.
+
+### Validation approach
+
+Prioritise live HTML verification and Google indexing checks before drawing discoverability conclusions. Repeat the Gemini experiment after deployment using comparable prompts and record model, date, responses and citations. Treat AI visibility findings as experimental and directional.
 
 ## 10. Success Measures
 
@@ -408,7 +418,7 @@ be maintained separately in SEO_AUDIT.md.
 - Preserve existing accessibility standards.
 - Make incremental, testable changes.
 - Verify changes locally before deployment.
-- Extend automated tests to cover essential SEO requirements.
+- Extend automated tests selectively where objective checks justify their maintenance cost; retain manual editorial review.
 - Run regression tests before deployment.
 - Verify the published website after deployment.
 
@@ -436,3 +446,4 @@ Update this document when:
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-08 | Initial strategy and homepage metadata |
+| 0.2 | 2026-12-13 | Static-rendering architecture, corrected page mapping and post-merge validation approach |

@@ -1,7 +1,7 @@
 # SEO and AI Discoverability Audit
 
-Version: 0.2
-Last updated: 9 December 2026
+Version: 0.3
+Last updated: 13 December 2026
 Related document: SEO_STRATEGY.md
 
 ## 1. Audit Objectives
@@ -107,7 +107,9 @@ mean hreflang attributes have been implemented.
 | SEO-021 | Review structural test coverage | Reviewed, manual content review preferred |
 | SEO-022 | Implement page-sharing functionality | Implemented and tested locally |
 | SEO-023 | Resolve mobile navigation accessibility violation | Fixed and retested |
-| SEO-024 | Review JavaScript-rendered content for crawler accessibility | Pending |
+| SEO-024 | Review JavaScript-rendered content for crawler accessibility | Static-rendering refactor merged; production verification pending |
+| SEO-025 | Verify generated HTML in production | Pending |
+| SEO-026 | Repeat Gemini discoverability experiment | Pending |
 
 ## 5. Implementation Log
 
@@ -450,9 +452,29 @@ version for each subsequent audit.
 - Updated regression tests.
 - Updated design system and SEO documentation.
 
-## 10. Version History
+## 10. Static-rendering refactor and post-merge verification
+
+Date: 13 December 2026
+
+- JSON remains the content source; the generator produces static HTML so core content no longer depends on client-side JavaScript for rendering.
+- Refactor merged into main. Merge does not establish successful deployment or live crawler accessibility.
+- Latest reported test coverage: 12 generator tests and 173 regression tests. These are recorded separately from the historical 150-test baseline; no new test execution was performed for this document update.
+- Production deployment, live verification and Gemini retest remain pending.
+
+### Prioritised next actions
+
+1. Confirm GitHub Pages deployment of the merged revision.
+2. Inspect production HTML and verify core content is present with JavaScript disabled; check metadata, canonicals, sitemap and internal links.
+3. Verify Google Search Console ownership, submit sitemap and inspect representative URLs for indexing and rendered content.
+4. Repeat comparable mobile and desktop Lighthouse audits and record results.
+5. Repeat the Gemini experiment using the original prompts and record date, model, responses, citations and limitations. Do not treat a single successful retrieval as evidence of general AI visibility.
+
+Record each item as implemented, locally tested, merged, production-verified or measured, as supported by evidence. Historical implementation and test records above remain unchanged.
+
+## 11. Version History
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-12-08 | Initial baseline and improvement backlog |
 | 0.2 | 2026-12-09 | Metadata, sitemap, canonical URLs, sharing, accessibility fixes, regression results and revised testing strategy |
+| 0.3 | 2026-12-13 | Static-rendering refactor, updated test coverage and post-merge verification plan |
