@@ -98,52 +98,67 @@ def test_screenshot_gallery_expand(driver):
 def test_newsletter_archive(driver):
     driver.get("http://localhost:8000/writing.html")
 
-    editions = driver.find_elements(By.CSS_SELECTOR, ".newsletter-edition")
+    articles = driver.find_elements(
+        By.CSS_SELECTOR, "#newsletter-list article"
+    )
+    editions = driver.find_elements(
+        By.CSS_SELECTOR, "#newsletter-list .newsletter-edition"
+    )
     counter = driver.find_element(By.ID, "newsletter-count")
     load_more = driver.find_element(By.ID, "load-more-editions")
 
-    total_editions = len(editions)
+    total_editions = len(articles)
     batch_size = 6
     expected_visible = min(batch_size, total_editions)
 
-    visible_count = 0
-
-    for edition in editions:
-        if edition.is_displayed():
-            visible_count += 1
-
+    # Verify archive structure
     assert total_editions > 0
-    assert visible_count == expected_visible
-
-    assert counter.text == f"Showing {expected_visible} of {total_editions} editions", (
-        f"Incorrect counter text: {counter.text}"
+    assert len(editions) == total_editions, (
+        "One or more articles are missing the newsletter-edition class"
     )
 
-    if total_editions > expected_visible:
-        assert load_more.is_displayed()
+    # Verify initial visibility
+    visible_count = sum(
+        edition.is_displayed() for edition in editions
+    )
 
+    assert visible_count == expected_visible
+
+    assert counter.text == (
+        f"Showing {expected_visible} of {total_editions} editions"
+    )
+
+    # Verify initial button visibility
+    assert load_more.is_displayed() == (
+        expected_visible < total_editions
+    )
+
+    # Verify each additional batch
+    while expected_visible < total_editions:
         load_more.click()
-        expected_visible = min(expected_visible + batch_size, total_editions)
 
-        visible_count = 0
+        expected_visible = min(
+            expected_visible + batch_size,
+            total_editions
+        )
 
-        for edition in editions:
-            if edition.is_displayed():
-                visible_count += 1
+        visible_count = sum(
+            edition.is_displayed() for edition in editions
+        )
 
         assert visible_count == expected_visible
 
-        assert counter.text == f"Showing {expected_visible} of {total_editions} editions", (
-            f"Incorrect counter text: {counter.text}"
+        assert counter.text == (
+            f"Showing {expected_visible} of {total_editions} editions"
         )
 
-        if total_editions > expected_visible:
-            assert load_more.is_displayed()
-        else:
-            assert not load_more.is_displayed()
+        assert load_more.is_displayed() == (
+            expected_visible < total_editions
+        )
 
-    else:
-        assert not load_more.is_displayed()
+    # Verify fully expanded archive
+    assert all(edition.is_displayed() for edition in editions)
+    assert not load_more.is_displayed()
 
 def test_logo_animation_controls(driver):
     driver.get("http://localhost:8000/index.html")
